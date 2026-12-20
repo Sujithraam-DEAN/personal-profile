@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233956b5'/%3E%3Cpath d='M12 10l-6 6 6 6m8-12 6 6-6 6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Sujith Raam M | Personal Profile</title>
+  <style>
+    /* Theme colors */
+    :root {
+      color-scheme: light;
+      --bg: #edf1f7;
+      --card: #ffffff;
+      --text: #18243a;
+      --muted: #4e5d73;
+      --accent: #3956b5;
+      --chip: #f0f3ff;
+      --border: #d9e1ed;
+      --glow: #c9d8f5;
+      --shadow: #243b6520;
+      --line: linear-gradient(105deg, #4565c9, #6599ca 55%, #93b9d8);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101722;
+      --card: #1b2535;
+      --text: #f1f5fb;
+      --muted: #b5c2d5;
+      --accent: #afc0ff;
+      --chip: #293754;
+      --border: #354359;
+      --glow: #273c62;
+      --shadow: #00000045;
+      --line: linear-gradient(105deg, #718de9, #598abb 55%, #53779f);
+    }
+    /* Page and shared controls */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      padding: clamp(16px, 4vw, 48px);
+      background: radial-gradient(ellipse at 18% 12%, var(--glow), transparent 48%), var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .profile {
+      width: min(100%, 740px);
+      min-width: 0;
+      overflow-wrap: anywhere;
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 44px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 24px 64px var(--shadow), 0 3px 10px #00000008;
+    }
+    .profile::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--line);
+    }
+    .toolbar { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+    button {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 16px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: .875rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    :where(a, button, summary):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    /* Profile and contact */
+    .identity {
+      display: grid;
+      grid-template-columns: 144px minmax(0, 1fr);
+      align-items: center;
+      gap: 28px;
+    }
+    .avatar {
+      width: 144px;
+      height: 144px;
+      display: block;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--card);
+      box-shadow: 0 0 0 1px var(--border), 0 8px 20px var(--shadow);
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.045em; }
+    .role { margin: 8px 0 0; color: var(--accent); font-size: 1.1rem; font-weight: 600; }
+    .intro { margin: 26px 0 0; color: var(--muted); line-height: 1.7; max-width: 62ch; }
+    .contact { margin-top: 22px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: .875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .contact-action svg { width: 17px; height: 17px; flex: none; }
+    .contact-action:hover { border-color: var(--accent); }
+    .contact-action.primary { background: var(--accent); color: var(--card); border-color: var(--accent); }
+    .contact-action.primary:hover { filter: brightness(.92); color: var(--card); }
+    .copy-status { color: var(--accent); font-size: .875rem; }
+    .copy-status:not(:empty) { margin: 10px 0 0; }
+    /* Sections and badges */
+    .skills, .projects { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+    h2 { margin: 0 0 14px; font-size: 1rem; font-weight: 650; letter-spacing: -.015em; }
+    .skill-list, .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .skill-list { gap: 10px; }
+    .skill-list li {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    /* Project cards and native disclosures */
+    .projects h2 { font-size: 1.45rem; margin-bottom: 18px; }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 16px;
+    }
+    .project-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 3px 12px var(--shadow);
+    }
+    .project-card h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -.025em; }
+    .project-card p { color: var(--muted); line-height: 1.6; margin: 0 0 14px; font-size: .95rem; }
+    .tech-list { gap: 6px; margin-bottom: 16px; }
+    .tech {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: var(--chip);
+      color: var(--accent);
+      font-size: .8125rem;
+      font-weight: 600;
+    }
+    .project-card summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 4px 8px 0;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .project-card summary::-webkit-details-marker { display: none; }
+    .project-card summary::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform .2s ease;
+    }
+    .project-card details[open] summary::after { transform: rotate(225deg); }
+    .close-label, details[open] .view-label { display: none; }
+    details[open] .close-label { display: inline; }
+    .project-body {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 14px;
+      animation: reveal .22s ease both;
+    }
+    .project-body a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-body { animation: none; }
+      .project-card summary::after { transition: none; }
+    }
+    /* Responsive layout */
+    @media (max-width: 800px) {
+      body { padding: 24px; }
+      .profile { padding: clamp(24px, 4vw, 36px); }
+    }
+    @media (max-width: 680px) {
+      .project-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 540px) {
+      body { padding: 12px; }
+      .profile { border-radius: 20px; }
+      .toolbar { margin-bottom: 16px; }
+      .identity { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+      .avatar { width: 96px; height: 96px; }
+      h1 { font-size: clamp(1.7rem, 6vw, 2rem); }
+      .role { font-size: 1rem; }
+      .intro { margin-top: 18px; }
+      .contact-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .contact-action { padding: 9px 8px; gap: 6px; }
+      .skills { margin-top: 22px; padding-top: 20px; }
+      .projects { margin-top: 22px; padding-top: 20px; }
+      .project-card { padding: 16px; }
+    }
+    @media (max-width: 380px) {
+      .profile { padding: 18px; }
+      .identity { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    }
+    @media (max-width: 440px) {
+      .contact-action.primary, #copy-email { grid-column: 1 / -1; }
+    }
+    @media (pointer: coarse) {
+      .project-card summary { min-width: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile">
+    <div class="toolbar">
+      <button id="theme-toggle" type="button">Dark mode</button>
+    </div>
+    <header class="identity">
+      <img class="avatar" src="headshot.png" alt="Portrait of Sujith Raam M" width="144" height="144">
+      <div>
+        <h1>Sujith Raam M</h1>
+        <p class="role">Software Developer</p>
+      </div>
+    </header>
+    <p class="intro">Software developer with experience building scalable backend systems and full-stack applications using Python, FastAPI, Node.js and React.js.</p>
+    <nav class="contact" aria-label="Resume and contact">
+      <div class="contact-actions">
+        <a class="contact-action primary" href="SDE_SUJITH_RAAM.pdf" target="_blank" rel="noopener noreferrer" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
+          Download Resume
+        </a>
+        <button class="contact-action" id="copy-email" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Copy Email
+        </button>
+        <a class="contact-action" href="https://github.com/Sujithraam-DEAN" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 7.69c.85 0 1.7.11 2.48.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v1.91c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <a class="contact-action" href="https://www.linkedin.com/in/sujith-raam/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.4 8.4a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2ZM3.6 10h3.7v11H3.6zm6.1 0h3.5v1.5h.1c.5-.9 1.7-1.8 3.5-1.8 3.7 0 4.4 2.4 4.4 5.5V21h-3.7v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9.7Z"/></svg>
+          LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+    </nav>
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <ul class="skill-list" role="list">
+        <li>Python</li>
+        <li>FastAPI</li>
+        <li>React.js</li>
+      </ul>
+    </section>
+    <section class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>PawLife</h3>
+          <p>AI-native marketing CRM for pet owners and orders, built with a FastAPI backend and React.js frontend.</p>
+          <ul class="tech-list" role="list" aria-label="PawLife technologies">
+            <li class="tech">Python</li>
+            <li class="tech">FastAPI</li>
+            <li class="tech">React.js</li>
+            <li class="tech">MongoDB Atlas</li>
+            <li class="tech">Groq API</li>
+          </ul>
+          <details>
+            <summary><span class="view-label">View Details</span><span class="close-label">Close Details</span><span class="visually-hidden"> for PawLife</span></summary>
+            <div class="project-body">
+              <p>Managed data for 150+ pet owners and 400 orders. A hybrid segmentation engine combined rule-based filters with natural-language queries using Groq API and Llama 3.3 to convert requests into MongoDB filters.</p>
+              <p>The AI marketing copilot supported audience discovery, personalized campaigns and performance insights, achieving 94% accuracy on the test set. Asynchronous processing and callback-driven tracking improved processing efficiency by 26%.</p>
+              <a href="https://github.com/Sujithraam-DEAN/pawlife-ai-crm" target="_blank" rel="noopener noreferrer">PawLife on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </details>
+        </article>
+        <article class="project-card">
+          <h3>DeliverLock</h3>
+          <p>A paywall for freelancer file delivery that unlocks final files only after payment.</p>
+          <ul class="tech-list" role="list" aria-label="DeliverLock technologies">
+            <li class="tech">Next.js</li>
+            <li class="tech">TypeScript</li>
+            <li class="tech">FastAPI</li>
+            <li class="tech">PostgreSQL</li>
+            <li class="tech">Supabase</li>
+            <li class="tech">Cloudflare R2</li>
+            <li class="tech">Razorpay</li>
+          </ul>
+          <details>
+            <summary><span class="view-label">View Details</span><span class="close-label">Close Details</span><span class="visually-hidden"> for DeliverLock</span></summary>
+            <div class="project-body">
+              <p>Replaced manual Google Drive handoffs and invoice follow-ups for 12 beta freelancers. Razorpay integration used idempotent payment.captured webhooks and HMAC-SHA256 signature verification, verified across 40+ end-to-end transactions.</p>
+              <p>Private Cloudflare R2 buckets and pre-signed URLs tied to paid order tokens limited file access to 24 hours. The Next.js frontend ran on Vercel and the Dockerized FastAPI backend on AWS EC2.</p>
+              <a href="https://github.com/Sujithraam-DEAN/deliverlock" target="_blank" rel="noopener noreferrer">DeliverLock on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    // Theme preference
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme;
+    try {
+      const storedTheme = localStorage.getItem('profile-theme');
+      if (storedTheme === 'dark' || storedTheme === 'light') savedTheme = storedTheme;
+    } catch {}
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+    }
+    applyTheme(savedTheme || (systemTheme.matches ? 'dark' : 'light'));
+    toggle.addEventListener('click', () => {
+      savedTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(savedTheme);
+      try { localStorage.setItem('profile-theme', savedTheme); } catch {}
+    });
+    systemTheme.addEventListener('change', event => {
+      if (!savedTheme) applyTheme(event.matches ? 'dark' : 'light');
+    });
+    // Email clipboard control
+    const email = 'sujithraam3@gmail.com';
+    const copyButton = document.getElementById('copy-email');
+    const copyStatus = document.getElementById('copy-status');
+    let statusTimer;
+    function copyWithSelection(text) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(field);
+      try {
+        field.select();
+        if (!document.execCommand('copy')) throw new Error('Copy failed');
+      } finally {
+        field.remove();
+        copyButton.focus();
+      }
+    }
+    copyButton.addEventListener('click', async () => {
+      clearTimeout(statusTimer);
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(email); }
+          catch { copyWithSelection(email); }
+        } else {
+          copyWithSelection(email);
+        }
+        copyStatus.textContent = 'Email copied to clipboard.';
+        statusTimer = setTimeout(() => { copyStatus.textContent = ''; }, 4000);
+      } catch {
+        copyStatus.textContent = 'Could not copy. Email: ' + email;
+      }
+    });
+  </script>
+</body>
+</html>
